@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://taylon.kr/sitemap.xml
+#DaumWebMasterTool:5fbe593b7550fdd4325831bb030ce8fe616beeaaaef621b135a86ed3d4182745:NL+/hHI9BCi+CkEzk7qTug==
