@@ -32,6 +32,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wdth,wght@75..112.5,400..700&family=Nanum+Gothic+Coding:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/taylon.css">
+<meta name="theme-color" content="#050a06">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -47,7 +48,7 @@
 <p class="lead">서울의 1인 개발 스튜디오로, 소리와 사진을 간직하는 앱을 직접 기획하고 개발합니다.</p>
 <div class="actions"><a class="btn btn--primary" href="#apps">만든 앱 보기</a><a class="btn btn--ghost" href="#contact">회사 정보</a></div>
 </div>
-<figure class="art" id="reshot-art" aria-label="리샷 시작 화면의 그때와 지금 사진을 글자로 찍은 그림. 마우스를 좌우로 움직이면 1998년 그때와 2026년 지금이 바뀝니다">
+<figure class="art" id="reshot-art" aria-label="리샷 시작 화면의 그때와 지금 사진을 글자로 찍은 그림">
 <pre class="art-pre" aria-hidden="true">------::::::::::::::::::::::::::::::::.:........................:..::::::::::::::::::::::::::::::::-----
 ::-----:::--::::::::::::::::::::::..:::...:......:..............::....:::::::::::::::::::::::::::-----::
 ::---:::----:::::::::::::::::::::::::..:..::............:....::::.....::::::::::::::::::::::::::-:-----:
@@ -108,7 +109,8 @@
 ++++++++==+++==================*#                                                     =%%===+++=++++++++
 ++++++=========================:                                                        .==========+++++</pre>
 <canvas aria-hidden="true"></canvas>
-<figcaption><span>1998 그때</span><span>2026 지금</span></figcaption>
+<figcaption><span>1998 그때</span><span class="hint" id="art-hint">좌우로 밀어 비교</span><span>2026 지금</span></figcaption>
+<div class="art-handle" role="slider" tabindex="0" aria-label="그때와 지금 비교 위치" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="가운데" aria-describedby="art-hint"></div>
 </figure>
 </div></section>
 
@@ -175,7 +177,7 @@
 <tr><th scope="row">통신판매업 신고</th><td>제2022-서울송파-0808호</td></tr>
 <tr><th scope="row">업종</th><td>응용 소프트웨어 개발 및 공급업, 전자상거래</td></tr>
 <tr><th scope="row">주소</th><td>서울특별시 송파구 중대로36길 17, 204호</td></tr>
-<tr><th scope="row">문의</th><td><a href="mailto:contact@taylon.kr">contact@taylon.kr</a></td></tr>
+<tr><th scope="row">문의</th><td><a href="mailto:contact@taylon.kr">contact@taylon.kr</a><button class="copy-btn" type="button" data-copy="contact@taylon.kr" hidden>복사</button></td></tr>
 </table>
 </div></section>
 </main>

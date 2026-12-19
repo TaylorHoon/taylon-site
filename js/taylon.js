@@ -90,12 +90,33 @@
     f.redraw = draw;
     var hero = document.querySelector('.hero');
     function move(e) {
+      if (e.pointerType === 'mouse') moved = true;
       f.point(e); var r = f.cv.getBoundingClientRect();
       target = clamp((e.clientX - r.left) / r.width, 0, 1);
       if (e.clientY >= r.top && e.clientY <= r.bottom) f.stir(5);
       f.loop(draw);
     }
     (fine ? hero : art).addEventListener('pointermove', move);
+    var handle = art.querySelector('.art-handle');
+    function setTarget(x, fromKey) {
+      target = clamp(x, 0, 1); f.loop(draw);
+      if (handle) {
+        var pct = Math.round(target * 100);
+        handle.setAttribute('aria-valuenow', pct);
+        handle.setAttribute('aria-valuetext', pct < 34 ? '그때가 더 많이 보임' : pct > 66 ? '지금이 더 많이 보임' : '가운데');
+      }
+    }
+    if (handle) handle.addEventListener('keydown', function (e) {
+      var k = e.key, step = e.shiftKey ? 0.2 : 0.05; moved = true;
+      if (k === 'ArrowLeft' || k === 'ArrowDown') setTarget(target - step);
+      else if (k === 'ArrowRight' || k === 'ArrowUp') setTarget(target + step);
+      else if (k === 'Home') setTarget(0); else if (k === 'End') setTarget(1);
+      else return;
+      e.preventDefault();
+    });
+    art.addEventListener('pointerdown', function (e) { moved = true; if (e.pointerType !== 'mouse') { var r = f.cv.getBoundingClientRect(); setTarget((e.clientX - r.left) / r.width); } });
+    var moved = false; hero.addEventListener('pointermove', function () { moved = true; }, { once: true });
+    if (!reduce) [[2300, 0.22], [3000, 0.8], [3700, 0.5]].forEach(function (s) { setTimeout(function () { if (!moved) setTarget(s[1]); }, s[0]); });
     f.loop(draw);
   }).catch(function () {});
 
@@ -188,6 +209,29 @@
       })();
     });
   }
+
+  /* nav marks the section in view */
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav nav a[href^="#"]'));
+  if (links.length && 'IntersectionObserver' in window) {
+    var spy = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        links.forEach(function (a) { if (a.getAttribute('href') === '#' + e.target.id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    links.forEach(function (a) { var t = document.querySelector(a.getAttribute('href')); if (t) spy.observe(t); });
+  }
+
+  /* copy the e-mail address */
+  if (navigator.clipboard) document.querySelectorAll('.copy-btn').forEach(function (b) {
+    b.hidden = false;
+    b.addEventListener('click', function () {
+      navigator.clipboard.writeText(b.getAttribute('data-copy')).then(function () {
+        b.textContent = '복사됨'; b.classList.add('done');
+        setTimeout(function () { b.textContent = '복사'; b.classList.remove('done'); }, 1400);
+      });
+    });
+  });
 
   /* a caret for a cursor, on mouse devices */
   if (fine && !reduce) {

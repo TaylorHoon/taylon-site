@@ -143,3 +143,24 @@ a:hover { color: var(--color-accent); }
   .caret-cursor { display: none; }
   .caret { animation: none; }
 }
+
+/* hero picture as a slider for keys and touch */
+.art-handle { position: absolute; inset: 0; outline: none; }
+.art-handle:focus-visible { outline: 2px solid var(--color-focus); outline-offset: var(--space-xs); }
+#reshot-art figcaption .hint { color: var(--color-ink-2); }
+.js-art .art-handle { cursor: ew-resize; }
+/* scrollspy */
+.nav nav a[aria-current="true"] { color: var(--color-accent); background: var(--color-accent-wash); }
+/* copy */
+.copy-btn { margin-left: var(--space-md); min-height: 32px; padding: 0 var(--space-sm); background: transparent; color: var(--color-ink-2); border: var(--rule-hair) solid var(--color-rule-2); border-radius: 0; font-size: var(--text-xs); cursor: pointer; transition: color var(--dur-micro) steps(1), border-color var(--dur-micro) steps(1), background-color var(--dur-micro) steps(1); }
+.copy-btn:hover { color: var(--color-accent); border-color: var(--color-accent); }
+.copy-btn:active { background: var(--color-accent-wash); }
+.copy-btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.copy-btn.done { color: var(--color-accent); background: var(--color-accent-wash); border-color: var(--color-accent); }
+@media (max-width: 40rem) { #reshot-art figcaption .hint { display: none; } }
+
+/* 404 */
+.nf { min-height: calc(100svh - 64px); display: flex; align-items: center; padding-block: var(--space-2xl); }
+.nf-well { max-width: 880px; }
+.nf-out { margin-top: var(--space-xs); color: var(--color-muted); }
+.nf h1 { margin-top: var(--space-xl); font-size: var(--text-display-s); }
