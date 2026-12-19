@@ -1,0 +1,199 @@
+/* taylon.kr: glyph pictures, typed session, caret cursor. Every effect is optional: the page reads fully without it. */
+(function () {
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var css = getComputedStyle(document.documentElement);
+  function v(n) { return css.getPropertyValue(n).trim(); }
+  var GLYPH = []; for (var g = 0; g < 8; g++) GLYPH.push(v('--glyph-' + g));
+  var ACCENT = v('--color-accent'), INK = v('--color-ink');
+  var FONT = '"Martian Mono", "Nanum Gothic Coding", monospace';
+  function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+  function onView(el, fn) {
+    if (!('IntersectionObserver' in window)) return fn();
+    var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); fn(); } }, { rootMargin: '0px 0px -10% 0px' });
+    io.observe(el);
+  }
+
+  /* scroll progress under the nav */
+  var nav = document.querySelector('.nav');
+  if (nav) {
+    var bar = document.createElement('div'); bar.className = 'progress'; nav.appendChild(bar);
+    var onScroll = function () { var h = document.documentElement.scrollHeight - innerHeight; bar.style.transform = 'scaleX(' + (h > 0 ? scrollY / h : 0) + ')'; };
+    addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  }
+
+  /* a glyph field on a canvas */
+  function Field(fig, cols, rows, text) {
+    var cv = fig.querySelector('canvas'); if (!cv || !cv.getContext) return null;
+    var f = { fig: fig, cv: cv, cx: cv.getContext('2d'), cols: cols, rows: rows, text: text, flare: new Float32Array(cols * rows), mx: -99, my: -99, busy: false };
+    f.size = function () {
+      var r = fig.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
+      cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d);
+      f.cw = cv.width / cols; f.ch = cv.height / rows; f.d = d;
+    };
+    f.size();
+    f.point = function (e) {
+      var r = cv.getBoundingClientRect();
+      f.mx = (e.clientX - r.left) / r.width * cols; f.my = (e.clientY - r.top) / r.height * rows;
+    };
+    f.stir = function (radius) {
+      if (reduce) return;
+      for (var y = Math.max(0, f.my - radius | 0); y < Math.min(rows, f.my + radius + 1); y++)
+        for (var x = Math.max(0, f.mx - radius * 1.85 | 0); x < Math.min(cols, f.mx + radius * 1.85 + 1); x++) {
+          var dx = (x - f.mx) / 1.85, dy = y - f.my, dd = Math.sqrt(dx * dx + dy * dy);
+          if (dd < radius) f.flare[y * cols + x] = Math.max(f.flare[y * cols + x], 1 - dd / radius);
+        }
+    };
+    f.cell = function (x, y, lvl, k) {
+      var i = y * cols + x, fl = f.flare[i];
+      if (fl > 0.02) { lvl = Math.min(8, Math.max(lvl, 2) + Math.round(fl * 3)); }
+      if (lvl <= 0) return;
+      var big = lvl >= 4, px = (big ? 0.92 : 0.62) * f.ch;
+      f.cx.font = (big ? 500 : 400) + ' ' + px.toFixed(1) + 'px ' + FONT;
+      f.cx.fillStyle = fl > 0.35 ? ACCENT : GLYPH[lvl - 1];
+      f.cx.fillText(f.text[k % f.text.length], x * f.cw + f.cw / 2, y * f.ch + f.ch / 2);
+    };
+    f.begin = function () { f.cx.clearRect(0, 0, cv.width, cv.height); f.cx.textAlign = 'center'; f.cx.textBaseline = 'middle'; };
+    f.decay = function () { var any = false; for (var i = 0; i < f.flare.length; i++) if (f.flare[i] > 0) { f.flare[i] = Math.max(0, f.flare[i] - 0.06); any = any || f.flare[i] > 0; } return any; };
+    f.loop = function (draw) {
+      if (f.busy) return; f.busy = true;
+      (function tick() { draw(); var more = f.decay() || f.anim; if (more) requestAnimationFrame(tick); else f.busy = false; })();
+    };
+    addEventListener('resize', function () { f.size(); f.redraw && f.redraw(); });
+    fig.classList.add('js-art');
+    return f;
+  }
+
+  /* hero: ReShot's 1998 and 2026 pictures, wiped by the cursor */
+  var art = document.getElementById('reshot-art');
+  if (art) fetch('/js/reshot-glyph.json').then(function (r) { return r.json(); }).then(function (G) {
+    if (matchMedia('(max-width: 40rem)').matches) {
+      var half = function (L) { return L.filter(function (_, i) { return i % 2 === 0; }).map(function (r) { return r.replace(/(.)./g, '$1'); }); };
+      G = { then: half(G.then), now: half(G.now) };
+    }
+    var rows = G.now.length, cols = G.now[0].length;
+    var f = Field(art, cols, rows, 'reshot1998taylon2026'); if (!f) return;
+    var split = reduce ? 0.5 : 1, target = 0.5, t0 = performance.now(), intro = reduce ? 0 : 1500;
+    function draw() {
+      var now = performance.now(), age = now - t0;
+      f.anim = age < intro + 900 || Math.abs(split - target) > 0.004;
+      if (age > intro) split += (target - split) * 0.14; else split = 1;
+      f.begin();
+      var sx = Math.round(split * cols), resolved = intro ? (age / intro) * rows : rows;
+      for (var y = 0; y < rows; y++) for (var x = 0; x < cols; x++) {
+        var k = y * cols + x;
+        if (y > resolved) { if (Math.random() < 0.08) f.cell(x, y, 1 + (Math.random() * 3 | 0), k + (Math.random() * 20 | 0)); continue; }
+        if (x === sx && age > intro) { f.cx.fillStyle = ACCENT; f.cx.fillRect(x * f.cw + f.cw / 2 - f.d / 2, y * f.ch, f.d, f.ch); continue; }
+        f.cell(x, y, +(x < sx ? G.then[y][x] : G.now[y][x]), k);
+      }
+    }
+    f.redraw = draw;
+    var hero = document.querySelector('.hero');
+    function move(e) {
+      f.point(e); var r = f.cv.getBoundingClientRect();
+      target = clamp((e.clientX - r.left) / r.width, 0, 1);
+      if (e.clientY >= r.top && e.clientY <= r.bottom) f.stir(5);
+      f.loop(draw);
+    }
+    (fine ? hero : art).addEventListener('pointermove', move);
+    f.loop(draw);
+  }).catch(function () {});
+
+  /* SoRoKi: a waveform typed in glyphs, louder where the cursor is */
+  var wave = document.getElementById('soroki-art');
+  if (wave) {
+    var wcols = 84, wrows = 22, f2 = Field(wave, wcols, wrows, 'soroki');
+    if (f2) {
+      var amp = []; for (var i = 0; i < wcols; i++) { var t = i / (wcols - 1); amp.push(0.12 + 0.85 * Math.abs(Math.sin(i * 0.47) * Math.sin(i * 0.13 + 0.7)) * (0.35 + 0.65 * Math.sin(Math.PI * t))); }
+      var boost = new Float32Array(wcols), grow = reduce ? 1 : 0.18, gt0 = 0, hover = -99;
+      var drawWave = function () {
+        if (gt0) grow = clamp((performance.now() - gt0) / 900, 0, 1);
+        var active = false;
+        for (var x = 0; x < wcols; x++) {
+          var want = hover > -50 ? 0.7 * Math.exp(-Math.pow((x - hover) / 6, 2)) : 0;
+          boost[x] += (want - boost[x]) * 0.2; if (Math.abs(want - boost[x]) > 0.01) active = true;
+        }
+        f2.anim = grow < 1 || active;
+        f2.begin();
+        for (var y = 0; y < wrows; y++) for (var x2 = 0; x2 < wcols; x2++) {
+          var h = Math.min(1, (amp[x2] + boost[x2]) * grow) * (wrows / 2), d = Math.abs(y + 0.5 - wrows / 2);
+          if (d > h) continue;
+          var lvl = Math.round(8 - (d / Math.max(h, 0.5)) * 5) - (x2 / wcols > 0.74 ? 3 : 0);
+          f2.cell(x2, y, clamp(lvl, 1, 8), y * wcols + x2);
+        }
+      };
+      f2.redraw = drawWave;
+      drawWave();
+      onView(wave, function () { gt0 = performance.now(); f2.loop(drawWave); });
+      wave.addEventListener('pointermove', function (e) { f2.point(e); hover = f2.mx; f2.stir(3); f2.loop(drawWave); });
+      wave.addEventListener('pointerleave', function () { hover = -99; f2.loop(drawWave); });
+    }
+  }
+
+  /* footer mast: the wordmark printed in its own letters */
+  var mast = document.getElementById('mast');
+  if (mast) {
+    var mcols = 150, mrows = 12, f3 = Field(mast, mcols, mrows, 'taylon');
+    if (f3) {
+      var CW = 6, CH = 11, off = document.createElement('canvas'); off.width = mcols * CW; off.height = mrows * CH;
+      var oc = off.getContext('2d'), lv = [];
+      var sample = function () {
+        oc.clearRect(0, 0, off.width, off.height); oc.fillStyle = '#fff'; oc.textBaseline = 'alphabetic';
+        var size = off.height; oc.font = '700 ' + size + 'px ' + FONT;
+        var w = oc.measureText('taylon_').width; size = size * Math.min(1.2, off.width * 0.98 / w); oc.font = '700 ' + size + 'px ' + FONT;
+        w = oc.measureText('taylon_').width; oc.fillText('taylon_', (off.width - w) / 2, off.height * 0.8);
+        var px = oc.getImageData(0, 0, off.width, off.height).data; lv = [];
+        for (var y = 0; y < mrows; y++) for (var x = 0; x < mcols; x++) {
+          var s2 = 0; for (var j = 0; j < CH; j += 2) for (var q = 0; q < CW; q += 2) s2 += px[((y * CH + j) * off.width + x * CW + q) * 4 + 3];
+          lv.push(s2 / (Math.ceil(CH / 2) * Math.ceil(CW / 2)) / 255);
+        }
+      };
+      var lastIdx = mcols * 0.84;
+      var drawMast = function () { f3.begin(); for (var y = 0; y < mrows; y++) for (var x = 0; x < mcols; x++) { var a2 = lv[y * mcols + x]; if (a2 < 0.1) continue; var l = Math.round(2 + a2 * 4) + (x > lastIdx ? 2 : 0); f3.cell(x, y, clamp(l, 1, 8), y * mcols + x); } };
+      f3.redraw = drawMast;
+      sample(); drawMast();
+      if (document.fonts && document.fonts.load) document.fonts.load('700 40px "Martian Mono"').then(function () { sample(); drawMast(); });
+      mast.addEventListener('pointermove', function (e) { f3.point(e); f3.stir(3); f3.loop(drawMast); });
+    }
+  }
+
+  /* headline: resolves from glyph noise once */
+  var h1 = document.getElementById('headline');
+  if (h1 && !reduce) {
+    var full = h1.textContent, pool = '가나다라마바사아자차카타파하기억소리사진앱', start = performance.now();
+    h1.setAttribute('aria-label', full);
+    (function tick() {
+      var t = performance.now() - start, out = '', done = true;
+      for (var i = 0; i < full.length; i++) {
+        var at = 120 + i * 38;
+        if (full[i] === ' ' || t > at + 260) out += full[i];
+        else { done = false; out += t > at ? pool[(Math.random() * pool.length) | 0] : '\u00a0'; }
+      }
+      h1.textContent = done ? full : out;
+      if (!done) setTimeout(function () { requestAnimationFrame(tick); }, 50);
+    })();
+  }
+
+  /* the stack session types itself once */
+  var stack = document.getElementById('stack');
+  if (stack && !reduce) {
+    var typed = stack.querySelector('.typed'), items = stack.querySelectorAll('.stack div');
+    var cmd = typed.getAttribute('data-type'); typed.textContent = ''; stack.classList.add('js-typing');
+    var caret = document.createElement('span'); caret.className = 'caret'; caret.setAttribute('aria-hidden', 'true'); typed.after(caret);
+    onView(stack, function () {
+      var k = 0;
+      (function type() {
+        if (k <= cmd.length) { typed.textContent = cmd.slice(0, k++); setTimeout(type, 80); return; }
+        var n = 0; (function show() { if (n < items.length) { items[n++].classList.add('on'); setTimeout(show, 120); } })();
+      })();
+    });
+  }
+
+  /* a caret for a cursor, on mouse devices */
+  if (fine && !reduce) {
+    var c = document.createElement('div'); c.className = 'caret-cursor'; document.body.appendChild(c);
+    addEventListener('pointermove', function (e) { if (e.pointerType !== 'mouse') return; document.documentElement.classList.add('cursor-on'); c.style.transform = 'translate(' + e.clientX + 'px,' + e.clientY + 'px)'; }, { passive: true });
+    document.addEventListener('pointerover', function (e) { c.classList.toggle('hot', !!e.target.closest('a,button')); });
+    document.addEventListener('mouseleave', function () { document.documentElement.classList.remove('cursor-on'); });
+  }
+})();
