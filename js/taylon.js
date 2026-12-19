@@ -14,14 +14,6 @@
     io.observe(el);
   }
 
-  /* scroll progress under the nav */
-  var nav = document.querySelector('.nav');
-  if (nav) {
-    var bar = document.createElement('div'); bar.className = 'progress'; nav.appendChild(bar);
-    var onScroll = function () { var h = document.documentElement.scrollHeight - innerHeight; bar.style.transform = 'scaleX(' + (h > 0 ? scrollY / h : 0) + ')'; };
-    addEventListener('scroll', onScroll, { passive: true }); onScroll();
-  }
-
   /* a glyph field on a canvas */
   function Field(fig, cols, rows, text) {
     var cv = fig.querySelector('canvas'); if (!cv || !cv.getContext) return null;
@@ -178,23 +170,6 @@
     }
   }
 
-  /* headline: resolves from glyph noise once */
-  var h1 = document.getElementById('headline');
-  if (h1 && !reduce) {
-    var full = h1.textContent, pool = '가나다라마바사아자차카타파하기억소리사진앱', start = performance.now();
-    h1.setAttribute('aria-label', full);
-    (function tick() {
-      var t = performance.now() - start, out = '', done = true;
-      for (var i = 0; i < full.length; i++) {
-        var at = 120 + i * 38;
-        if (full[i] === ' ' || t > at + 260) out += full[i];
-        else { done = false; out += t > at ? pool[(Math.random() * pool.length) | 0] : '\u00a0'; }
-      }
-      h1.textContent = done ? full : out;
-      if (!done) setTimeout(function () { requestAnimationFrame(tick); }, 50);
-    })();
-  }
-
   /* the stack session types itself once */
   var stack = document.getElementById('stack');
   if (stack && !reduce) {
@@ -233,11 +208,4 @@
     });
   });
 
-  /* a caret for a cursor, on mouse devices */
-  if (fine && !reduce) {
-    var c = document.createElement('div'); c.className = 'caret-cursor'; document.body.appendChild(c);
-    addEventListener('pointermove', function (e) { if (e.pointerType !== 'mouse') return; document.documentElement.classList.add('cursor-on'); c.style.transform = 'translate(' + e.clientX + 'px,' + e.clientY + 'px)'; }, { passive: true });
-    document.addEventListener('pointerover', function (e) { c.classList.toggle('hot', !!e.target.closest('a,button')); });
-    document.addEventListener('mouseleave', function () { document.documentElement.classList.remove('cursor-on'); });
-  }
 })();
