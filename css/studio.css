@@ -154,3 +154,57 @@ footer .links a{color:var(--text2);margin-right:16px;font-family:var(--mono)}
  .js .hero-text>*,.js .term,.js .reveal{opacity:1;transform:none}
 }
 .js .app.reveal{transition:opacity .6s var(--ease),transform .6s var(--ease),border-color .2s var(--ease),background-color .2s var(--ease);transition-delay:calc(var(--d,0) * 80ms),calc(var(--d,0) * 80ms),0s,0s}
+
+/* ===== 마우스 반응 효과 (fx.js) ===== */
+.progress{position:fixed;top:0;left:0;right:0;height:2px;background:var(--accent);transform-origin:0 50%;transform:scaleX(0);z-index:30;pointer-events:none}
+.hero h1 .ch{display:inline}
+.hero h1 .ch.scr{color:var(--accent);opacity:.75}
+.hero h1 .hl .ch.scr{color:var(--text)}
+/* 커서 */
+.fx.cur-on,.fx.cur-on a,.fx.cur-on button{cursor:none}
+.cur-dot,.cur-ring{position:fixed;left:0;top:0;pointer-events:none;z-index:40;opacity:0;transition:opacity .2s var(--ease)}
+.cur-on .cur-dot,.cur-on .cur-ring{opacity:1}
+.cur-dot{width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--accent)}
+.cur-ring{width:36px;height:36px;margin:-18px 0 0 -18px}
+.cur-ring::before{content:"";position:absolute;inset:0;border:1.5px solid rgba(124,242,156,.55);border-radius:50%;transition:transform .25s var(--ease),background-color .25s var(--ease),border-color .25s var(--ease)}
+.cur-ring.hot::before{transform:scale(1.6);background:rgba(124,242,156,.08);border-color:var(--accent)}
+.cur-ring.ext::after{content:"↗";position:absolute;inset:0;display:grid;place-items:center;font-size:12px;color:var(--accent)}
+.cur-ring.down::before{transform:scale(.8)}
+.ripple{position:fixed;width:12px;height:12px;margin:-6px 0 0 -6px;border:1.5px solid var(--accent);border-radius:50%;pointer-events:none;z-index:39;animation:ripple .7s var(--ease) forwards}
+@keyframes ripple{to{transform:scale(9);opacity:0}}
+/* 첫 화면: 커서 주변 격자 빛 */
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .4s var(--ease);
+ background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),rgba(124,242,156,.16),transparent 70%),
+  linear-gradient(rgba(124,242,156,.38) 1px,transparent 1px),linear-gradient(90deg,rgba(124,242,156,.38) 1px,transparent 1px);
+ background-size:auto,48px 48px,48px 48px;
+ -webkit-mask-image:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),#000,transparent 75%);mask-image:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),#000,transparent 75%)}
+.fx .hero:hover::after{opacity:1}
+/* 터미널 3D 기울기 + 반사광 */
+.js .ready .term.live{transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s var(--ease);transition-delay:0s}
+.term{position:relative}
+.term::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;opacity:0;transition:opacity .3s var(--ease);background:radial-gradient(420px circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.07),transparent 60%)}
+.fx .hero:hover .term::after{opacity:1}
+/* 자석 */
+.mag{display:inline-block;transition:transform .25s var(--ease),color .15s var(--ease),background-color .15s var(--ease)}
+.btn.mag{display:inline-flex}.go.mag{display:inline-flex}
+/* 앱 카드 기울기 + 빛 반사 */
+.js .app.reveal.in{transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.js .app.reveal.in.tilt{transition:opacity .6s var(--ease),transform .12s linear,border-color .2s var(--ease),background-color .2s var(--ease)}
+.app{position:relative}
+.app::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s var(--ease);background:radial-gradient(360px circle at var(--x,50%) var(--y,50%),rgba(255,255,255,.08),transparent 60%)}
+.app::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;padding:1px;opacity:0;transition:opacity .3s var(--ease);background:radial-gradient(260px circle at var(--x,50%) var(--y,50%),var(--accent),transparent 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;z-index:2}
+.fx .app:hover::after,.fx .app:hover::before{opacity:1}
+.fx .soroki .wave rect{transition:transform .35s var(--ease)}
+.fx .soroki:not(.in) .wave rect{transition:transform .7s var(--ease)}
+.fx .reshot.in .pola{transition:transform .3s var(--ease)}
+/* 소개 상자: 테두리 빛 */
+.box{position:relative}
+.box::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;opacity:0;transition:opacity .3s var(--ease);background:radial-gradient(220px circle at var(--x,-999px) var(--y,-999px),rgba(124,242,156,.8),transparent 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.box::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s var(--ease);background:radial-gradient(300px circle at var(--x,-999px) var(--y,-999px),rgba(124,242,156,.06),transparent 70%)}
+.fx .grid3:hover .box::before,.fx .grid3:hover .box::after{opacity:1}
+.stack span:hover{border-color:rgba(124,242,156,.5);color:#fff}
+table.info tr{transition:background-color .2s var(--ease)}
+table.info tr:hover{background:rgba(232,234,239,.03)}
+@media(prefers-reduced-motion:reduce){.cur-dot,.cur-ring,.ripple{display:none}}
+.trail{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.hero>.wrap{z-index:1}
