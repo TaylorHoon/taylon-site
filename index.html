@@ -31,9 +31,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@400;500;700&family=Noto+Serif+KR:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/taylon.css">
-<meta name="theme-color" content="#050a06">
+<meta name="theme-color" content="#101012">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -43,12 +43,18 @@
 <nav aria-label="주요 메뉴"><a href="#apps">만든 앱</a><a href="#about">일하는 방식</a><a href="#contact">회사 정보</a></nav>
 </div></header>
 <main>
-<section class="hero"><div class="container hero-in">
+<section class="hero">
+<canvas class="ribbon" aria-hidden="true"></canvas>
+<div class="container hero-in">
 <div class="hero-text">
-<h1 id="headline">기억을 오래 남기는 앱을 만듭니다</h1>
+<h1 id="headline">기억을 오래 남기는<br>앱을 만듭니다</h1>
 <p class="lead">서울의 1인 개발 스튜디오로, 소리와 사진을 간직하는 앱을 직접 기획하고 개발합니다.</p>
 <div class="actions"><a class="btn btn--primary" href="#apps">만든 앱 보기</a><a class="btn btn--ghost" href="#contact">회사 정보</a></div>
 </div>
+<div class="board" id="board" aria-label="테일온이 만든 것들을 카드로 늘어놓은 작업대">
+<div class="ruler" aria-hidden="true"><span>0</span><span>200</span><span>400</span><span>600</span><span>800</span></div>
+<figure class="card c-then" style="--x:2%;--y:16%;--r:-7deg;--w:34%"><figcaption>1998 그때<span>reshot</span></figcaption><div class="card-body"><img src="/img/reshot-then.jpg" alt="1998년에 찍힌 공원 사진" width="360" height="380"></div></figure>
+<figure class="card c-glyph" style="--x:31%;--y:4%;--r:2deg;--w:40%"><figcaption>그때 ↔ 지금<span>마우스로 비교</span></figcaption><div class="card-body">
 <figure class="art" id="reshot-art" aria-label="리샷 시작 화면의 그때와 지금 사진을 글자로 찍은 그림">
 <pre class="art-pre" aria-hidden="true">------::::::::::::::::::::::::::::::::.:........................:..::::::::::::::::::::::::::::::::-----
 ::-----:::--::::::::::::::::::::::..:::...:......:..............::....:::::::::::::::::::::::::::-----::
@@ -110,9 +116,14 @@
 ++++++++==+++==================*#                                                     =%%===+++=++++++++
 ++++++=========================:                                                        .==========+++++</pre>
 <canvas aria-hidden="true"></canvas>
-<figcaption><span>1998 그때</span><span class="hint" id="art-hint">좌우로 밀어 비교</span><span>2026 지금</span></figcaption>
-<div class="art-handle" role="slider" tabindex="0" aria-label="그때와 지금 비교 위치" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="가운데" aria-describedby="art-hint"></div>
+<div class="art-handle" role="slider" tabindex="0" aria-label="그때와 지금 비교 위치" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="가운데" aria-describedby="board-hint"></div>
 </figure>
+</div></figure>
+<figure class="card c-now" style="--x:64%;--y:22%;--r:6deg;--w:34%"><figcaption>2026 지금<span>reshot</span></figcaption><div class="card-body"><img src="/img/reshot-now.jpg" alt="2026년에 같은 자리에서 다시 찍은 공원 사진" width="360" height="380"></div></figure>
+<figure class="card c-term" style="--x:20%;--y:66%;--r:-2deg;--w:42%"><figcaption>터미널<span>taylon</span></figcaption><div class="card-body term"><pre><span class="prompt">~ $</span> ls apps/
+soroki/   reshot/</pre></div></figure>
+<p class="hint" id="board-hint">카드를 끌어 옮겨 보세요</p>
+</div>
 </div></section>
 
 <section id="apps" class="sec"><div class="container">

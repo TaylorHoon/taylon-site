@@ -9,14 +9,14 @@
   --color-error: oklch(72% 0.15 27); --color-success: oklch(76% 0.13 150);
   --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
   --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
-  --color-paper: oklch(14.5% 0.005 150); --color-paper-2: oklch(18.5% 0.006 150); --color-paper-3: oklch(23% 0.008 150);
-  --color-ink: oklch(95% 0.006 140); --color-ink-2: oklch(80% 0.01 145); --color-muted: oklch(64% 0.012 145);
-  --color-rule: oklch(27% 0.008 148); --color-rule-2: oklch(36% 0.01 146);
-  --color-accent: oklch(87% 0.2 142); --color-accent-ink: oklch(14% 0.02 150); --color-focus: oklch(87% 0.2 142);
-  --color-accent-wash: oklch(25% 0.05 145);
-  --glyph-0: oklch(30% 0.06 146); --glyph-1: oklch(38% 0.08 145); --glyph-2: oklch(47% 0.11 144); --glyph-3: oklch(57% 0.14 143);
-  --glyph-4: oklch(67% 0.17 142); --glyph-5: oklch(77% 0.19 142); --glyph-6: oklch(86% 0.2 141); --glyph-7: oklch(94% 0.12 138);
-  --font-display: "Pretendard Variable", "Pretendard", system-ui, sans-serif; --font-body: var(--font-display); --font-mono: "Martian Mono", ui-monospace, monospace; --font-outlier: var(--font-mono);
+  --color-paper: oklch(16% 0.004 290); --color-paper-2: oklch(19.5% 0.006 290); --color-paper-3: oklch(23.5% 0.008 290);
+  --color-ink: oklch(93% 0.006 290); --color-ink-2: oklch(74% 0.01 290); --color-muted: oklch(58% 0.012 290);
+  --color-rule: oklch(26% 0.008 290); --color-rule-2: oklch(34% 0.012 290);
+  --color-accent: oklch(76% 0.1 292); --color-accent-ink: oklch(18% 0.02 292); --color-focus: oklch(76% 0.1 292); --color-cream: oklch(94% 0.025 85); --color-peach: oklch(80% 0.09 50); --color-sky: oklch(74% 0.09 240);
+  --color-accent-wash: oklch(27% 0.045 292);
+  --glyph-0: oklch(30% 0.03 292); --glyph-1: oklch(38% 0.045 292); --glyph-2: oklch(47% 0.06 292); --glyph-3: oklch(56% 0.075 292);
+  --glyph-4: oklch(65% 0.09 292); --glyph-5: oklch(74% 0.1 292); --glyph-6: oklch(84% 0.08 292); --glyph-7: oklch(95% 0.03 292);
+  --font-display: "Pretendard Variable", "Pretendard", system-ui, sans-serif; --font-body: var(--font-display); --font-mono: "Martian Mono", ui-monospace, monospace; --font-serif: "Noto Serif KR", "Nanum Myeongjo", serif; --font-outlier: var(--font-mono);
   --radius-card: 12px; --radius-control: 8px; --radius-chip: 6px; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: none;
   --tracking-display: -0.02em; --display-weight: 700; --stretch-display: 100%; --stretch-body: 100%;
 }
